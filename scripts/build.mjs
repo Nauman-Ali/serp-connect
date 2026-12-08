@@ -179,6 +179,8 @@ function copyDir(src, dst) {
 }
 
 async function buildSite(data) {
+    const version = (process.env.GITHUB_SHA || Date.now().toString(36)).slice(0, 10)
+    site.version = version
     // with a single collection, the search and explore links open it directly
     site.startHash = data.collections.length === 1 ? "#" + data.collections[0].id : ""
     fs.rmSync(dist, { recursive: true, force: true })
@@ -188,7 +190,10 @@ async function buildSite(data) {
     const views = path.join(root, "site", "views")
     for (const f of fs.readdirSync(views)) {
         if (!f.endsWith(".pug") || f === "base.pug") continue
+        // add the build version to local scripts and styles, so browsers
+        // load the new files after every update instead of cached ones
         const html = pug.renderFile(path.join(views, f), { settings: site })
+            .replace(/(src|href)="((?:js|css)\/[^"?#]+\.(?:js|css))"/g, `$1="$2?v=${version}"`)
         fs.writeFileSync(path.join(dist, f.replace(/\.pug$/, ".html")), html)
     }
 

@@ -13,7 +13,7 @@
 (function () {
     "use strict";
 
-    var dataUrl = "data/site.json"
+    var dataUrl = "data/site.json" + (window.SITE_VERSION ? "?v=" + window.SITE_VERSION : "")
     var loaded = null
 
     function load() {

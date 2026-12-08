@@ -7,6 +7,8 @@ html(lang="en")
         link(rel='stylesheet', href='css/all.css')
         link(href='https://fonts.googleapis.com/css?family=Open+Sans:300,300italic', rel='stylesheet', type='text/css')
         link(rel="icon" href="favicon.ico")
+        script.
+            window.SITE_VERSION = "#{settings.version}";
         script(src="js/vendor/jquery.min.js")
         script(src="js/api.js")
         script(src="js/taxonomy.js")
