@@ -1,45 +1,22 @@
 extends base
 block view-specific-scripts
-	// libraries
-	script(src="js/util/el.js")
-	script(src="js/vendor/d3.v3.min.js" charset="utf-8")
-
-	// libraries - sigma
-	script(src="js/vendor/sigma.min.js")
-	script(src="js/plugins/sigma.plugins.filter.min.js")
-	script(src="js/plugins/sigma.parsers.json.min.js")
-
-	// conf
 	script(src="js/util/el.js")
 	script(src="js/util/color.js")
-	script(src="js/util/usage.js")
-	script(src="js/plugins/sigma.canvas.edges.curve.js")
-	script(src="js/plugins/sigma.canvas.hovers.def.js")
-	script(src="js/plugins/sigma.canvas.labels.def.js")
-
-	// app
-	script(src="js/viz/conf.js")
-	script(src="js/taxonomy.js")
-	script(src="js/dataset.js")
 	script(src="js/modal.js")
-	script(src="js/viz/graph-parse.js")
-	script(src="js/viz/controls.js")
-	script(src="js/viz/listing.js")
-	script(src="js/explore.js")
+	script(src="js/matrix.js")
 
 block content
-	div.explore-controls
-		span
-			label Collection:
-			select#dataset
-				option(value="main" selected) everything
-		div
-			button#reset.control-btn Reset
-			button#help.control-btn Help
-	div#container
-		div#graph
-		div#listing
-	span#legend
-			span.chl challenge
-			span.res research
-			span.inc incomplete
+	div.matrix-page
+		div.matrix-intro
+			h1.matrix-title
+			p.matrix-help
+				| Each row is a technique and each column a facet of the taxonomy. A dot means the technique
+				| is classified under that facet; hover over it for the details. Click column names to keep
+				| only the techniques that have all of them, click a group name to fold or unfold it, and click
+				| a technique for its description and papers.
+		div.matrix-bar
+			span#matrix-count
+			button#matrix-clear.control-btn(type="button" hidden) Clear filters
+			a.link.matrix-wizard(href="find.html") Not sure where to start? Describe your problem
+		div.matrix-scroll
+			table#matrix

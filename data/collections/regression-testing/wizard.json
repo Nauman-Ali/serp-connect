@@ -1,0 +1,240 @@
+{
+  "intro": "Answer a few questions about your regression testing problem and your setting. You can skip any question. We then rank the 26 industrially evaluated techniques from Ali et al. (2019) by how well they fit, and say why.",
+  "steps": [
+    {
+      "id": "decision",
+      "kind": "decision",
+      "title": "What decision are you facing?",
+      "help": "Regression testing techniques help with one or more of these decisions. Pick all that apply.",
+      "options": [
+        {
+          "label": "Choosing which tests to run after a change",
+          "term": "Selection",
+          "facet": "RT_SELECTION"
+        },
+        {
+          "label": "Choosing the order to run tests in, so problems show up early",
+          "term": "Prioritization",
+          "facet": "RT_PRIORITIZATION"
+        },
+        {
+          "label": "Removing redundant tests from the suite for good",
+          "term": "Minimization",
+          "facet": "RT_MINIMIZATION"
+        }
+      ]
+    },
+    {
+      "id": "goals",
+      "kind": "goal",
+      "title": "What do you want to achieve?",
+      "help": "Pick the outcomes that matter most to you.",
+      "options": [
+        {
+          "label": "Spend less time running tests",
+          "term": "Reduced testing time",
+          "value": "Reduced Testing Time"
+        },
+        {
+          "label": "Run fewer tests",
+          "term": "Reduced test suite",
+          "value": "Reduced Test Suite"
+        },
+        {
+          "label": "Use fewer test machines or other resources",
+          "term": "Reduced need for resources",
+          "value": "Reduced need for Resources"
+        },
+        {
+          "label": "Find faults earlier in a test run",
+          "term": "Decreased time for fault detection",
+          "value": "Decreased time for fault detection"
+        },
+        {
+          "label": "Find more of the faults",
+          "term": "Improved fault detection capability",
+          "value": "Improved Fault Detection Capability"
+        },
+        {
+          "label": "Make sure severe faults are found",
+          "term": "Improved detection of severe faults",
+          "value": "Improved Detection of Severe Faults"
+        },
+        {
+          "label": "Avoid running tests that won't find faults",
+          "term": "Improved precision",
+          "value": "Improved Precision"
+        },
+        {
+          "label": "Lower the cost of faults that slip through",
+          "term": "Reduced cost of failures",
+          "value": "Reduced Cost of Failures"
+        },
+        {
+          "label": "Cover more of the product's features",
+          "term": "Increased feature coverage",
+          "value": "Increased Feature Coverage"
+        },
+        {
+          "label": "Cover more input combinations",
+          "term": "Improved combinatorial input coverage",
+          "value": "Improved Combinatorial Input coverage (Pairwise)"
+        },
+        {
+          "label": "Make test decisions easier to explain and review",
+          "term": "Improved transparency of testing decisions",
+          "value": "Improved Transparency of Testing Decisions"
+        }
+      ]
+    },
+    {
+      "id": "system",
+      "kind": "context",
+      "title": "What is your system like?",
+      "help": "Pick everything that describes the system you test.",
+      "options": [
+        {
+          "label": "Large system, with many components and many tests",
+          "term": "Large scale",
+          "value": "Large scale"
+        },
+        {
+          "label": "Built from different technologies or languages",
+          "term": "Heterogeneous",
+          "value": "Heterogeneous"
+        },
+        {
+          "label": "Comes in many variants or configurations",
+          "term": "Customizable / product line",
+          "value": "Customizable/product line"
+        },
+        {
+          "label": "Web application or service-based",
+          "term": "Web-based / SOA",
+          "value": "Web-based/SOA"
+        },
+        {
+          "label": "Real-time system",
+          "term": "Real time",
+          "value": "Real time"
+        },
+        {
+          "label": "Embedded software",
+          "term": "Embedded",
+          "value": "Embedded"
+        },
+        {
+          "label": "Application built around a database",
+          "term": "Database applications",
+          "value": "Database applications"
+        },
+        {
+          "label": "Built from third-party or off-the-shelf components",
+          "term": "Component based",
+          "value": "Component based"
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "kind": "context",
+      "title": "How do you test, and who does it?",
+      "help": "Pick everything that applies to your testing process and team.",
+      "options": [
+        {
+          "label": "Tests run continuously, for example on every commit",
+          "term": "Continuous testing process",
+          "value": "Continuous"
+        },
+        {
+          "label": "Much of the testing is manual",
+          "term": "Manual testing",
+          "value": "Manual testing"
+        },
+        {
+          "label": "We use combinatorial testing",
+          "term": "Combinatorial",
+          "value": "Combinatorial"
+        },
+        {
+          "label": "We test with usage scenarios",
+          "term": "Scenario-based testing",
+          "value": "Scenario-based testing"
+        },
+        {
+          "label": "We use model-based testing",
+          "term": "Model-based testing",
+          "value": "Model based testing"
+        },
+        {
+          "label": "Testers have limited experience with the system",
+          "term": "Lack of experience",
+          "value": "Lack of experience"
+        },
+        {
+          "label": "Any new tool must be easy to adopt and use",
+          "term": "New tools need to be easy to implement and use",
+          "value": "New tools need to be easy to implement and use"
+        },
+        {
+          "label": "Development is spread across sites or teams",
+          "term": "Distributed development",
+          "value": "Distributed development"
+        }
+      ]
+    },
+    {
+      "id": "information",
+      "kind": "information",
+      "title": "What information can you get hold of?",
+      "help": "Techniques only work if the information they use is available. Pick what you have, or could collect without much effort. If you skip this question, information needs are not checked.",
+      "options": [
+        {
+          "label": "Requirements, with priorities, change history or links to tests",
+          "term": "Requirements",
+          "facet": "RT_INFO_REQUIREMENTS"
+        },
+        {
+          "label": "Design or system models, or code dependency information",
+          "term": "Design artefacts",
+          "facet": "RT_INFO_DESIGN"
+        },
+        {
+          "label": "Source code and its change history",
+          "term": "Source code",
+          "facet": "RT_INFO_SOURCE"
+        },
+        {
+          "label": "Compiled code at class or method level (such as bytecode) and its changes",
+          "term": "Intermediate code",
+          "facet": "RT_INFO_INTERMEDIATE"
+        },
+        {
+          "label": "Binaries of the system or its components, and their versions",
+          "term": "Binary code",
+          "facet": "RT_INFO_BINARY"
+        },
+        {
+          "label": "Test cases with extra details, such as priorities, cost estimates or links to requirements and faults",
+          "term": "Test cases",
+          "facet": "RT_INFO_TESTCASES"
+        },
+        {
+          "label": "Data collected while tests run, such as code coverage or execution time",
+          "term": "Test execution",
+          "facet": "RT_INFO_EXECUTION"
+        },
+        {
+          "label": "A history of test results, such as verdicts, run times and failures",
+          "term": "Test reports",
+          "facet": "RT_INFO_REPORTS"
+        },
+        {
+          "label": "Bug reports linked to code or to tests",
+          "term": "Issues",
+          "facet": "RT_INFO_ISSUES"
+        }
+      ]
+    }
+  ]
+}

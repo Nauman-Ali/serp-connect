@@ -1,0 +1,124 @@
+// "Find research" wizard
+.wizard {
+    max-width: 52em;
+    margin: 10px auto 40px auto;
+    .wizard-title { font-size: 1.4em; font-weight: 600; margin: 0 0 6px 0; }
+    .wizard-intro { color: #444; margin: 0 0 16px 0; }
+}
+.wizard-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px 0;
+    li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 16px;
+        background: #e8e8e8;
+        cursor: pointer;
+        font-size: 0.9em;
+        color: #555;
+    }
+    li.done { background: #c6dbef; color: #234; }
+    li.current { background: #3182bd; color: #fff; }
+    .num { font-weight: 600; }
+    .count {
+        background: rgba(255,255,255,0.8);
+        color: #234;
+        border-radius: 8px;
+        padding: 0 6px;
+        font-size: 0.85em;
+    }
+}
+.wizard .step, .wizard .summary, .wizard .card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 16px 20px;
+}
+.wizard .step {
+    h2 { font-size: 1.2em; margin: 0 0 4px 0; }
+    .help { color: #555; margin: 0 0 12px 0; }
+}
+.wizard .options {
+    display: grid;
+    gap: 8px;
+}
+.wizard label.option {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #fafafa;
+    input { margin-top: 4px; transform: scale(1.2); }
+    .text { display: flex; flex-direction: column; }
+    .label { font-size: 1em; }
+    .term { font-size: 0.8em; color: #888; margin-top: 2px; }
+}
+.wizard label.option:hover { background: #f0f6fb; border-color: #9ecae1; }
+.wizard label.option:has(input:checked) { background: #e7f1f9; border-color: #3182bd; }
+.wizard .buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+.wizard button {
+    font: inherit;
+    padding: 7px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid #3182bd;
+}
+.wizard .btn-primary { background: #3182bd; color: #fff; }
+.wizard .btn-secondary { background: #fff; color: #3182bd; }
+.wizard button:disabled { opacity: 0.4; cursor: default; }
+.wizard .summary {
+    margin-bottom: 18px;
+    h2 { font-size: 1.1em; margin: 0 0 6px 0; }
+    ul { margin: 0 0 8px 0; padding-left: 18px; }
+    .how { font-size: 0.85em; color: #555; margin: 8px 0 0 0; }
+}
+.wizard .notice { color: #555; font-style: italic; }
+.wizard .tier { margin: 18px 0; }
+.wizard .tier h2, .wizard details.tier > summary {
+    font-size: 1.15em;
+    font-weight: 600;
+    margin: 0 0 2px 0;
+    cursor: default;
+}
+.wizard details.tier > summary { cursor: pointer; }
+.wizard .tier-note { color: #666; font-size: 0.9em; margin: 0 0 10px 0; }
+.wizard .card {
+    margin-bottom: 10px;
+    border-left: 5px solid #3182bd;
+    h3 { font-size: 1.05em; margin: 0 0 6px 0; }
+}
+.wizard .card.tier-2 { border-left-color: #9ecae1; }
+.wizard .card.tier-3 { border-left-color: #ccc; }
+.wizard ul.reasons {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.92em;
+    li { display: flex; gap: 8px; padding: 2px 0; }
+    .mark { width: 1em; flex: none; text-align: center; font-weight: bold; }
+    li.ok .mark { color: #31a354; }
+    li.no .mark { color: #c0392b; }
+    li.gap .mark, li.info .mark { color: #999; }
+    li.gap { color: #666; }
+    .term-inline { color: #999; font-size: 0.9em; }
+}
+.wizard details.more {
+    margin-top: 8px;
+    font-size: 0.9em;
+    summary { cursor: pointer; color: #3182bd; }
+    ul.refs { padding-left: 18px; color: #444; }
+}

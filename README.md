@@ -50,6 +50,14 @@ every entry must be classified under at least one facet.
 
 The base SERP taxonomy is in `data/taxonomy.json`.
 
+### The "find research" questions
+
+`data/collections/regression-testing/wizard.json` holds the questions on the
+find research page. Each option has a plain-language `label`, the paper's
+`term`, and either a `facet` (a taxonomy id) or a `value` (a text that appears
+in entries.csv). The build stops with an error if a facet or value does not
+exist, so a renamed value in the spreadsheet is caught before it goes live.
+
 ## Running it locally
 
 Needs Node.js 20 or later.

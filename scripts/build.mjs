@@ -115,6 +115,18 @@ function buildData() {
         const entityIds = new Map()
         const coll = { id: conf.id, name: conf.name, description: conf.description || "", taxonomy: extension, entryIds: [] }
 
+        // optional questions for the "find research" wizard
+        const wizardFile = path.join(collDir, folder, "wizard.json")
+        if (fs.existsSync(wizardFile)) {
+            const wizard = readJson(wizardFile)
+            if (wizard) {
+                coll.wizard = wizard
+                for (const step of wizard.steps || [])
+                    for (const opt of step.options || [])
+                        if (opt.facet) checkFacet(opt.facet, `wizard step "${step.id}"`)
+            }
+        }
+
         rows.forEach((cells, i) => {
             const rowWhere = `${where}/entries.csv row ${i + 2}`
             const entry = { id: nextEntry++, type, reference: "", doi: "", description: "", contact: "", date: "", title: "", studies: "" }
@@ -161,6 +173,13 @@ function buildData() {
             out.entries.push(entry)
             coll.entryIds.push(entry.id)
         })
+        if (coll.wizard) {
+            const texts = new Set(out.entities.filter(e => e.collection === conf.id).map(e => e.text.toLowerCase()))
+            for (const step of coll.wizard.steps || [])
+                for (const opt of step.options || [])
+                    if (opt.value && !texts.has(opt.value.toLowerCase()))
+                        fail(`${where}/wizard.json`, `step "${step.id}": no entry uses the value "${opt.value}"`)
+        }
         out.collections.push(coll)
     }
     out.collections.sort((a, b) => a.id - b.id)
