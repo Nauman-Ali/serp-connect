@@ -344,6 +344,10 @@ $(document).ready(function () {
 
 
 
+    $("#strict-matching").on("change", function () {
+        if (activeTaxonomy) updateLists(dataset, activeTaxonomy)
+    })
+
     $("#collection-dropdown").change(function (evt) {
         selectDataset(this.value)
         window.location.hash = this.value
@@ -369,7 +373,7 @@ $(document).ready(function () {
                 return el('div.facet-title', [
                     node.name(),
                     el('label.checkbox', [
-                        el('input', { 'type':'checkbox', name:node.id() }),
+                        createCheckboxElement(node),
                         el('span', [' '])
                     ]),
                     node.map(build)
@@ -418,26 +422,60 @@ $(document).ready(function () {
         div.appendChild(el('tbody'))
     }
 
+    // With filters ticked, entries that match every filter come first, then
+    // those that match most of them, each saying which filters it misses.
+    // "Only full matches" (#strict-matching) hides partial matches.
     function updateLists(dataset, taxonomy) {
         clearViews();
 
         var overview = document.querySelector(".overview-area")
         var table = document.getElementById('table-view')
+        var strict = document.getElementById('strict-matching')
+        strict = strict && strict.checked
 
-        var currentEntries = 0;
+        var shown = []
         for (var i = 0; i < dataset.length; i++) {
-            var entry = dataset[i];
-            if (fitsCurrentClassification(entry)) {
-                currentEntries++;
-                insertIntoTable(table, entry, i);
-                insertIntoOverview(overview, entry, i);
-            }
+            var info = matchInfo(dataset[i])
+            var full = info.matched === info.total
+            if (full || (!strict && info.matched > 0))
+                shown.push({ entry: dataset[i], index: i, info: info })
         }
-        updateResultsText(currentEntries, dataset.length);
+        // stable sort, so the chosen order holds within each match level
+        shown = shown.map((s, k) => Object.assign(s, { k: k }))
+            .sort((a, b) => (b.info.matched - a.info.matched) || (a.k - b.k))
+
+        shown.forEach(s => {
+            insertIntoTable(table, s.entry, s.index)
+            insertIntoOverview(overview, s.entry, s.index, s.info)
+        })
+        var fullCount = shown.filter(s => s.info.matched === s.info.total).length
+        updateResultsText(shown.length, dataset.length, fullCount, shown.length && shown[0].info.total)
     }
 
-    function updateResultsText(currentAmount, totalAmount) {
-        $("#search-results-text").text("showing " + currentAmount + "/" + totalAmount + " entries");
+    function updateResultsText(currentAmount, totalAmount, fullCount, filters) {
+        var text = "showing " + currentAmount + "/" + totalAmount + " entries"
+        if (filters && fullCount !== currentAmount)
+            text += " (" + fullCount + " match every filter)"
+        $("#search-results-text").text(text);
+    }
+
+    function selectedFilters() {
+        return Object.keys(currentClassification)
+            .filter(f => currentClassification[f])
+    }
+
+    // {total, matched, missing: [facet names]} for the ticked filters
+    function matchInfo(entry) {
+        var filters = selectedFilters()
+        var info = { total: filters.length, matched: 0, missing: [] }
+        var entryFacets = Object.keys(entry.serpClassification)
+        filters.forEach(f => {
+            var facetNode = taxonomyCache.id2node[f]
+            var found = !!facetNode && entryFacets.some(ef => facetNode.dfs(ef))
+            if (found) info.matched++
+            else info.missing.push(facetNode ? facetNode.name() : f)
+        })
+        return info
     }
 
     function filterIsDefined() {
@@ -524,7 +562,7 @@ $(document).ready(function () {
         })
     }
 
-    function insertIntoOverview(overview, entry, entryNumber) {
+    function insertIntoOverview(overview, entry, entryNumber, info) {
         var entryTitleText = entry.title
             ? (entry.description ? entry.title + ": " + entry.description : entry.title)
             : (entry["description"] || entry["reference"] || entry["doi"]);
@@ -537,7 +575,12 @@ $(document).ready(function () {
             }, [
                 entryTitleText
             ]),
-            el('div.entry-tags', createOverviewTags(entry))
+            el('div.entry-tags', createOverviewTags(entry)),
+            info && info.total > 0 ? el('div.entry-match', [
+                info.matched === info.total
+                    ? (info.total === 1 ? 'matches the filter' : 'matches all ' + info.total + ' filters')
+                    : 'matches ' + info.matched + ' of ' + info.total + ' filters; not: ' + info.missing.join(', ')
+            ]) : []
         ])
 
         div.querySelector('.entry-title')

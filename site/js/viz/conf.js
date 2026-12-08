@@ -2,6 +2,7 @@
 	scope.CATEGORY_FACET = 0
 	scope.CATEGORY_RESEARCH = 1
 	scope.CATEGORY_CHALLENGE = 2
+	scope.CATEGORY_HEADER = 3
 })(window);
 
 /* visualisation conf: window.explore_conf */
@@ -27,6 +28,9 @@
 		.range(["#BAF", "#FAB"])
 
 	conf.pruneUnused = false
+
+	/* vertical space between the facet clusters (effect, scope, ...) */
+	conf.clusterGap = 0.12
 
 	/* export */
 	scope.explore_conf = conf

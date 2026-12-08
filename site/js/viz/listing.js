@@ -152,7 +152,7 @@
 		for (var i = 0; i < visible.length; i++) {
 			var node = visible[i]
 			if (node.hidden) continue
-			if (node.category === CATEGORY_FACET) continue
+			if (node.category === CATEGORY_FACET || node.category === CATEGORY_HEADER) continue
 
 			// id = '?XYZ' where XYZ is index in chl/res array
 			var idx = node.revid.substr(1)

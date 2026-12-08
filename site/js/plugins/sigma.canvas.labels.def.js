@@ -21,6 +21,17 @@
     if (node.previouslySelected)
       return
 
+    // serp-connect: headings over the facet clusters, always shown
+    if (node.heading) {
+      fontSize = settings('defaultLabelSize') + (node.heading === 1 ? 1 : -1);
+      context.font = (node.heading === 1 ? 'bold ' : 'italic ') + fontSize + 'px ' + settings('font');
+      context.fillStyle = node.headingColor || '#333';
+      context.fillText(node.label,
+        Math.round(node[prefix + 'x']),
+        Math.round(node[prefix + 'y'] + fontSize / 3));
+      return;
+    }
+
     // smeets: use the hover renderer if node is selected,
     // i.e acting as a filter.
     if (node.selected) {

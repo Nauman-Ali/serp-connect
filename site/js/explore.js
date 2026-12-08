@@ -8,6 +8,13 @@ $(function() {
 		var modal = el('div#modal.modal.appear', [
 			el('div.helpbox', [
 				el('p', [
+					'The taxonomy (centre) is grouped by dimension: effect, scope, ',
+					'context and intervention. To find relevant research, click the ',
+					'facets that describe your situation, in as many groups as you ',
+					'like: only entries classified under all of them stay. Click a ',
+					'facet again to remove it, or Reset to start over.'
+				]),
+				el('p', [
 					'The visualisation shows ',
 					el('span.chl', ['challenges']),
 					' (left) and ',
@@ -242,11 +249,13 @@ $(function() {
 			extended.extend(taxonomy)
 			serpExtension = currentExtension = extended
 		}
-		currentTaxonomy.tree(serpTaxonomy.tree())
+		// show a collection's own facets down to its most detailed level;
+		// right-click a facet to fold its level up again
+		currentTaxonomy.tree((extended || serpTaxonomy).tree())
 		// Only remove facets if there are nodes in the dataset; it looks weird
 		// if graph is totally empty...
 		window.explore_conf.pruneUnused = set.nodes().length !== 0
-		explore(serpTaxonomy, extended, set, $$('#graph'))
+		explore(currentTaxonomy, extended, set, $$('#graph'))
 	}
 
 	function refreshGraph() {

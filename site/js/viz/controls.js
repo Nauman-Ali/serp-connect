@@ -38,6 +38,7 @@
 		this.taxonomy = undefined
 
 		instance.bind("clickNode", evt => {
+			if (evt.data.node.category === CATEGORY_HEADER) return
 			if (Date.now() - this._timeout <= 50) return
 			if (evt.data.node.selected)
 				this.deselect(evt.data.node)
@@ -163,7 +164,7 @@
 			/* clicked on facet: filter out all nodes that aren't connected */
 			var adjacent = this.sigma.graph.neighbors(node.id)
 			this.filter.nodesBy(n => {
-				return adjacent[n.id] || n.category === CATEGORY_FACET
+				return adjacent[n.id] || n.category === CATEGORY_FACET || n.category === CATEGORY_HEADER
 			}, `facet-${node.id}-filter`)
 		} else {
 			var edges = this.sigma.graph.edges()
@@ -213,7 +214,7 @@
 
 			this.filter.nodesBy((n) => {
 				/* early bail for facets b/c we always want to show them */
-				if (n.category === CATEGORY_FACET) return true
+				if (n.category === CATEGORY_FACET || n.category === CATEGORY_HEADER) return true
 
 				/* we also want to show the node itself */
 				if (node === n) return true

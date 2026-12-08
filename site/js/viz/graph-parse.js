@@ -213,17 +213,51 @@
 		compute_segment_size(taxonomy.root, facets, 1.3, 0)
 		compute_offset(taxonomy.root, facets, 0)
 
-		taxonomy.tree().mapP(function add(parent, node, i) {
-			if (!node.isTreeLeaf())
-				return node.mapP(add)
-
-			var facet = facets[node.id().toLowerCase()]
-			if (facet)
-				add_facet_node(node.name(),
-					node.id().toLowerCase(),
-					facet.offset + facet.segmentSize * 0.5)
+		/* Facets are laid out in one cluster per top-level facet (effect,
+		 * scope, context, intervention) with a heading over each, and inside
+		 * a cluster, a smaller heading over each group of facets (such as
+		 * system-related factors). Space separates clusters and groups. */
+		var gap = conf.clusterGap || 0
+		var groupGap = gap * 0.45
+		var shift = 0
+		var addHeading = function (node, y, level) {
+			nodes.push({
+				id: 'HEADER-' + node.id().toUpperCase(),
+				x: 0.44,
+				y: y,
+				size: 0.1,
+				color: 'rgba(0,0,0,0)',
+				label: level === 1 ? node.name().toUpperCase() : node.name(),
+				heading: level,
+				headingColor: colors(node.id().toLowerCase())(1),
+				category: CATEGORY_HEADER
+			})
+		}
+		taxonomy.tree().tree.forEach(function (top, ti) {
+			if (ti > 0) shift += gap
+			var first = true
+			;(function add(node, depth) {
+				if (!node.isTreeLeaf()) {
+					// a group inside the cluster gets its own heading
+					var isGroup = depth >= 2 && node.tree.some(c => facets[c.id().toLowerCase()])
+					if (isGroup) {
+						var firstLeaf = node.tree.map(c => facets[c.id().toLowerCase()]).filter(f => f)[0]
+						shift += groupGap
+						var gy = firstLeaf.offset + shift - groupGap * 0.25
+						if (first && gap) addHeading(top, gy - gap * 0.4, 1)
+						first = false
+						addHeading(node, gy, 2)
+					}
+					return node.tree.forEach(c => add(c, depth + 1))
+				}
+				var facet = facets[node.id().toLowerCase()]
+				if (!facet) return
+				var y = facet.offset + facet.segmentSize * 0.5 + shift
+				if (first && gap) addHeading(top, y - gap * 0.5, 1)
+				first = false
+				add_facet_node(node.name(), node.id().toLowerCase(), y)
+			})(top, 1)
 		})
-		console.log(taxonomy, facets)
 
 		return {
 			nodes: nodes,
