@@ -44,11 +44,50 @@
         // used to roll extension facets up to the nearest base facet
         data.taxonomy.taxonomy.forEach(f => {
             db.parentOf[f.id.toUpperCase()] = f.parent.toUpperCase()
-            db.baseIds[f.id.toUpperCase()] = true
         })
         data.collections.forEach(c => c.taxonomy.forEach(f => {
             db.parentOf[f.id.toUpperCase()] = f.parent.toUpperCase()
         }))
+
+        // The facets the pages show: the SERP top-level facets plus, at
+        // the second level, only facets that some entry is classified under
+        // (directly or below them), whether they come from SERP or from a
+        // collection's own taxonomy. Unused SERP facets are left out, and
+        // deeper collection facets stay in that collection's extension.
+        var used = {}
+        data.edges.forEach(e => {
+            var id = e.type.toUpperCase()
+            while (id && id !== "ROOT" && !used[id]) {
+                used[id] = true
+                id = db.parentOf[id]
+            }
+        })
+        var all = data.taxonomy.taxonomy.slice()
+        data.collections.forEach(c => all = all.concat(c.taxonomy))
+        var depth = id => {
+            var d = 0
+            while (id && id !== "ROOT") { d++; id = db.parentOf[id] }
+            return d
+        }
+        var shown = {}
+        db.displayTaxonomy = {
+            version: data.taxonomy.version,
+            taxonomy: all.filter(f => {
+                var id = f.id.toUpperCase()
+                var keep = (f.parent.toLowerCase() === "root") || (used[id] && depth(id) <= 2)
+                if (keep && !shown[id]) { shown[id] = true; return true }
+                return false
+            })
+        }
+        db.baseIds = shown
+        // a collection's extension, minus what the display taxonomy holds
+        // already and minus facets no entry uses
+        data.collections.forEach(c => {
+            c.extension = c.taxonomy.filter(f => {
+                var id = f.id.toUpperCase()
+                return used[id] && !shown[id]
+            })
+        })
         return db
     }
 
@@ -157,7 +196,7 @@
 
     v1.collection.taxonomy = function (cid, extension) {
         if (extension) return notAvailable()
-        return collectionCall(cid, (db, c) => ({ version: 1, taxonomy: c.taxonomy }))
+        return collectionCall(cid, (db, c) => ({ version: 1, taxonomy: c.extension }))
     }
 
     // [{id, text}] for the entities used in a collection
@@ -209,8 +248,14 @@
     }
 
     // Project
+    // What the search and explore pages build on: see displayTaxonomy above
     v1.project.taxonomy = v1.taxonomy = function (proj, taxonomy) {
         if (taxonomy) return notAvailable()
+        return ok(db => db.displayTaxonomy)
+    }
+
+    // The full SERP taxonomy, for the overview wheel on the home page
+    v1.serpTaxonomy = function () {
         return ok(db => db.taxonomy)
     }
 

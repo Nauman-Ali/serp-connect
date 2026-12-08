@@ -5,45 +5,92 @@
   "entryType": "research",
   "taxonomy": [
     {
-      "id": "RT",
-      "name": "Regression testing",
-      "parent": "PLANNING",
-      "desc": "Regression test optimisation: deciding which tests to run, in what order, or which to keep."
-    },
-    {
       "id": "RT_SELECTION",
       "name": "Selection",
-      "parent": "RT",
+      "parent": "SCOPE",
       "desc": "Selecting a subset of the regression test suite to run."
     },
     {
       "id": "RT_PRIORITIZATION",
       "name": "Prioritization",
-      "parent": "RT",
+      "parent": "SCOPE",
       "desc": "Ordering test cases so that the most important ones run first."
     },
     {
       "id": "RT_MINIMIZATION",
       "name": "Minimization",
-      "parent": "RT",
+      "parent": "SCOPE",
       "desc": "Permanently removing redundant test cases from the suite."
+    },
+    {
+      "id": "RT_CTX_SYSTEM",
+      "name": "System-related factors",
+      "parent": "CONTEXT",
+      "desc": "Properties of the system under test that the technique addresses."
+    },
+    {
+      "id": "RT_CTX_SIZE",
+      "name": "Size",
+      "parent": "RT_CTX_SYSTEM"
+    },
+    {
+      "id": "RT_CTX_COMPLEXITY",
+      "name": "Complexity",
+      "parent": "RT_CTX_SYSTEM"
+    },
+    {
+      "id": "RT_CTX_TYPE",
+      "name": "Type of system",
+      "parent": "RT_CTX_SYSTEM"
+    },
+    {
+      "id": "RT_CTX_PROCESS",
+      "name": "Process-related factors",
+      "parent": "CONTEXT",
+      "desc": "The testing process and test techniques the technique is meant for."
+    },
+    {
+      "id": "RT_CTX_TESTPROCESS",
+      "name": "Testing process",
+      "parent": "RT_CTX_PROCESS"
+    },
+    {
+      "id": "RT_CTX_TECHNIQUE",
+      "name": "Test technique",
+      "parent": "RT_CTX_PROCESS"
+    },
+    {
+      "id": "RT_CTX_PEOPLE",
+      "name": "People-related factors",
+      "parent": "CONTEXT",
+      "desc": "Cognitive and organisational factors the technique takes into account."
+    },
+    {
+      "id": "RT_CTX_COGNITIVE",
+      "name": "Cognitive factors",
+      "parent": "RT_CTX_PEOPLE"
+    },
+    {
+      "id": "RT_CTX_ORGANISATIONAL",
+      "name": "Organisational factors",
+      "parent": "RT_CTX_PEOPLE"
     },
     {
       "id": "RT_COVERAGE",
       "name": "Test coverage",
-      "parent": "IMPROVING",
+      "parent": "EFFECT",
       "desc": "Improved coverage, a proxy for confidence in the testing."
     },
     {
       "id": "RT_EFFICIENCY",
       "name": "Efficiency and effectiveness",
-      "parent": "IMPROVING",
+      "parent": "EFFECT",
       "desc": "Fewer tests, less time or resources, earlier or better fault detection."
     },
     {
       "id": "RT_AWARENESS",
       "name": "Awareness",
-      "parent": "IMPROVING",
+      "parent": "EFFECT",
       "desc": "Increased transparency of testing decisions."
     },
     {
@@ -123,13 +170,32 @@
       }
     },
     "Context: SUT (system-related)": {
-      "facet": "SUT"
+      "route": {
+        "Large scale": "RT_CTX_SIZE",
+        "Heterogeneous": "RT_CTX_COMPLEXITY",
+        "Customizable/product line": "RT_CTX_COMPLEXITY",
+        "Web-based/SOA": "RT_CTX_TYPE",
+        "Real time": "RT_CTX_TYPE",
+        "Embedded": "RT_CTX_TYPE",
+        "Database applications": "RT_CTX_TYPE",
+        "Component based": "RT_CTX_TYPE"
+      }
     },
     "Context: Other (process-related)": {
-      "facet": "OTHER"
+      "route": {
+        "Continuous": "RT_CTX_TESTPROCESS",
+        "Manual testing": "RT_CTX_TECHNIQUE",
+        "Combinatorial": "RT_CTX_TECHNIQUE",
+        "Scenario-based testing": "RT_CTX_TECHNIQUE",
+        "Model based testing": "RT_CTX_TECHNIQUE"
+      }
     },
     "Context: People": {
-      "facet": "PEOPLE"
+      "route": {
+        "Lack of experience": "RT_CTX_COGNITIVE",
+        "New tools need to be easy to implement and use": "RT_CTX_COGNITIVE",
+        "Distributed development": "RT_CTX_ORGANISATIONAL"
+      }
     },
     "Effect: Improving": {
       "route": {

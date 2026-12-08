@@ -6,7 +6,7 @@ $(function () {
 	var height = 450
 
 	var baseTaxonomyData
-	api.v1.taxonomy().then(serp => {
+	api.v1.serpTaxonomy().then(serp => {
 		baseTaxonomyData = serp
 	})
 

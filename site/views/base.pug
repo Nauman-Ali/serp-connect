@@ -23,8 +23,8 @@ html(lang="en")
                 div#header
                     div.views
                         a(href="index.html")#home.view-title home
-                        a(href="search.html")#search.view-title search
-                        a(href="explore.html")#explore.view-title explore
+                        a(href="search.html" + settings.startHash)#search.view-title search
+                        a(href="explore.html" + settings.startHash)#explore.view-title explore
                         a(href="about.html")#about.view-title about
                 div.header-separator
                 div.content

@@ -179,6 +179,8 @@ function copyDir(src, dst) {
 }
 
 async function buildSite(data) {
+    // with a single collection, the search and explore links open it directly
+    site.startHash = data.collections.length === 1 ? "#" + data.collections[0].id : ""
     fs.rmSync(dist, { recursive: true, force: true })
     fs.mkdirSync(path.join(dist, "data"), { recursive: true })
     fs.writeFileSync(path.join(dist, "data", "site.json"), JSON.stringify(data))
