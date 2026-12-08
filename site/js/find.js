@@ -151,7 +151,7 @@ $(function () {
         r.decisionOk = !r.decision.asked || r.decision.hit.length > 0
         r.score = r.goals.hit.length * 3 + r.context.hit.length - r.information.missing.length * 2.5
         if (!r.decisionOk) r.tier = 3
-        else if (r.information.missing.length === 0 &&
+        else if (r.information.missing.length <= 1 &&
                  (!r.goals.asked || r.goals.hit.length > 0) &&
                  (!r.context.asked || r.context.hit.length > 0)) r.tier = 1
         else r.tier = 2
@@ -162,8 +162,8 @@ $(function () {
         var results = entries.map(assess)
             .sort((a, b) => (a.tier - b.tier) || (b.score - a.score) || a.entry.title.localeCompare(b.entry.title))
         var tiers = [
-            { n: 1, title: "Good matches", note: "Support your decision, target at least one of your goals, were evaluated in a setting like yours, and use only information you have." },
-            { n: 2, title: "Partial matches", note: "Support your decision, but miss some of your goals or your setting, or need information you don't have." },
+            { n: 1, title: "Good matches", note: "Support your decision, target at least one of your goals, were evaluated in a setting like yours, and need at most one kind of information you don't have." },
+            { n: 2, title: "Partial matches", note: "Support your decision, but miss some of your goals or your setting, or need two or more kinds of information you don't have." },
             { n: 3, title: "For other decisions", note: "These address a different regression testing decision than the one you picked." }
         ]
         var anyAnswer = wizard.steps.some(s => chosen(s).length)
