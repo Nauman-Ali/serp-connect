@@ -82,6 +82,8 @@ $(function () {
 	 *             hold more than one wheel
 	 *   labels:   "full" to label segments with facet names instead of ids
 	 *   colorAll: colour every facet, not only those of the SERP taxonomy
+	 *   fill:     function(d, color) giving a segment's colour, to override
+	 *             the usage-based shading
 	 *   total:    number of entries, to show "n of total" for a facet
 	 *   searchUrl: function(facetId) giving a search link for a leaf facet
 	 */
@@ -158,7 +160,7 @@ $(function () {
 
         function hoverFacet(d){
         	var hand = panel('hand')
-        	hand.style.background = color(d.name)(relativeUse(d))
+        	hand.style.background = isBaseTax(d)
 			var facetTitle = panel('hover-facet-title')
 	    	facetTitle.innerText = d.full || d.name
 	    	facetTitle.style.fontStyle= "normal"
@@ -216,7 +218,7 @@ $(function () {
 			facetTitle.innerText = title
 
 			var square = panel('square')
-			square.style.background = color(d.name)(relativeUse(d))
+			square.style.background = isBaseTax(d)
 
 			var count = panel('facet-count')
 			if (count) {
@@ -361,6 +363,8 @@ $(function () {
 		}
 
 		function isBaseTax(d){
+			if (opts.fill)
+				return opts.fill(d, color)
 			if (opts.colorAll)
 				return color(d.name)(relativeUse(d))
 			var current = serp.dfs(d.name)
