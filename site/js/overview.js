@@ -77,7 +77,17 @@ $(function () {
 		.innerRadius(d => Math.max(0, y(d.y)))
 		.outerRadius(d => Math.max(0, y(d.y + d.dy)))
 
-	overview.renderGraph = function(nodeId, dataset, taxonomy) {
+	/* opts (all optional):
+	 *   suffix:   added to the ids of the side panel's elements, so a page can
+	 *             hold more than one wheel
+	 *   labels:   "full" to label segments with facet names instead of ids
+	 *   colorAll: colour every facet, not only those of the SERP taxonomy
+	 *   total:    number of entries, to show "n of total" for a facet
+	 *   searchUrl: function(facetId) giving a search link for a leaf facet
+	 */
+	overview.renderGraph = function(nodeId, dataset, taxonomy, opts) {
+		opts = opts || {}
+		var panel = name => document.getElementById(name + (opts.suffix || ''))
 		var usage = window.util.computeUsage(dataset, taxonomy)
 		var color = window.util.colorScheme(taxonomy)
 		var serp = taxonomy.tree()
@@ -85,6 +95,23 @@ $(function () {
 		/* Ensure that all facets and sub facets have an object that contains the
 		 * 'usage' key, which is parsed during treeify and added to the new node.
 		 */
+		/* With opts.total, count each entry once per facet, also when it is
+		 * classified under several of the facet's sub-facets. */
+		if (opts.total) {
+			var edges = dataset.edges ? dataset.edges() : dataset
+			var entriesUnder = function (node) {
+				var ids = {}
+				node.flatten().forEach(f => ids[f.id.toLowerCase()] = true)
+				var seen = {}
+				edges.forEach(e => { if (ids[e.type.toLowerCase()]) seen[e.source] = true })
+				return Object.keys(seen).length
+			}
+			serp.map(function count(node) {
+				usage[node.id().toLowerCase()] = entriesUnder(node)
+				node.map(count)
+			})
+		}
+
 		serp.map(function init(node) {
 			node.usage = usage[node.id().toLowerCase()]
 			node.map(init)
@@ -130,9 +157,9 @@ $(function () {
         }
 
         function hoverFacet(d){
-        	var hand = document.getElementById('hand')
+        	var hand = panel('hand')
         	hand.style.background = color(d.name)(relativeUse(d))
-			var facetTitle = document.getElementById('hover-facet-title')
+			var facetTitle = panel('hover-facet-title')
 	    	facetTitle.innerText = d.full || d.name
 	    	facetTitle.style.fontStyle= "normal"
 			facetTitle.style.color = "black"
@@ -166,7 +193,7 @@ $(function () {
 
 		function facetInfo(d){
 			var info = window.info.getInfo(d.name)
-			var explanation = document.getElementById('facet-explanation')
+			var explanation = panel('facet-explanation')
 			var description= serp.dfs(d.name).desc!=null? serp.dfs(d.name).desc : info.description
 			explanation.innerText=description
 			if(d.depth != 0){
@@ -178,15 +205,37 @@ $(function () {
 				explanation.style.color = ''
 			}
 
-			var facetTitle = document.getElementById('facet-title')
+			var facetTitle = panel('facet-title')
 			var title = d.full || d.name
 			if (d.depth > 0) {
-				title = title +' ('+ getParent(d.name) + ')'
+				var parent = getParent(d.name)
+				if (opts.labels === 'full' && parent !== 'root')
+					parent = serp.dfs(parent).name()
+				title = title +' ('+ parent + ')'
 			}
 			facetTitle.innerText = title
 
-			var square = document.getElementById('square')
+			var square = panel('square')
 			square.style.background = color(d.name)(relativeUse(d))
+
+			var count = panel('facet-count')
+			if (count) {
+				while (count.lastChild) count.removeChild(count.lastChild)
+				if (d.depth > 0 && opts.total) {
+					var n = d.usage || 0
+					count.appendChild(document.createTextNode(
+						n + ' of ' + opts.total + (opts.total === 1 ? ' entry' : ' entries')))
+					var isLeaf = !d.children || d.children.length === 0
+					if (n > 0 && isLeaf && opts.searchUrl) {
+						var a = document.createElement('a')
+						a.className = 'link'
+						a.href = opts.searchUrl(serp.dfs(d.name).id())
+						a.textContent = 'show them in search'
+						count.appendChild(document.createTextNode(' · '))
+						count.appendChild(a)
+					}
+				}
+			}
 		}
 
 		function relativeDepth(d){
@@ -215,7 +264,7 @@ $(function () {
 		        	// check if the animated element's data e lies within the visible angle span given in d
 		          	if (e.name!=='root' && e.x >= d.x && e.x < (d.x + d.dx)) {
 			        // get a selection of the associated text element
-		            var arcText = d3.select("#text"+e.name);
+		            var arcText = svg.select("#text"+e.name);
 		            // fade in the text element and recalculate positions
 		            arcText.transition().duration(400 + delay)
 		              .attr("opacity", 1)
@@ -312,11 +361,13 @@ $(function () {
 		}
 
 		function isBaseTax(d){
+			if (opts.colorAll)
+				return color(d.name)(relativeUse(d))
 			var current = serp.dfs(d.name)
 			var isBase = baseTaxonomyData.taxonomy.some( some => {
 	    		return some.id.toLowerCase()==current.id().toLowerCase()
 	    	})
-		    if(isBase || d.name=='root')
+		    if(isBase || d.name=='root' || opts.colorAll)
 		    	return color(d.name)(relativeUse(d))
 		    else
 		    	return '#E3E3E3'
@@ -344,7 +395,7 @@ $(function () {
 			.attr('text-anchor', 'middle')
 		    .attr("x", arcX)
 		    .attr("y", arcY)
-		    .text(function(d) { return d.name; })
+		    .text(function(d) { return opts.labels === 'full' && d.depth > 0 ? (d.full || d.name) : d.name; })
 			.attr('pointer-events', 'none')
 			.attr('font-size', d => labelScale(d))
 	}

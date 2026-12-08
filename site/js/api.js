@@ -80,6 +80,7 @@
             })
         }
         db.baseIds = shown
+        db.used = used
         // a collection's extension, minus what the display taxonomy holds
         // already and minus facets no entry uses
         data.collections.forEach(c => {
@@ -197,6 +198,17 @@
     v1.collection.taxonomy = function (cid, extension) {
         if (extension) return notAvailable()
         return collectionCall(cid, (db, c) => ({ version: 1, taxonomy: c.extension }))
+    }
+
+    // The collection's own taxonomy as one tree, for its wheel: the SERP
+    // top-level facets plus every facet of the collection that is used
+    v1.collection.wheelTaxonomy = function (cid) {
+        return collectionCall(cid, (db, c) => ({
+            version: 1,
+            taxonomy: db.taxonomy.taxonomy
+                .filter(f => f.parent.toLowerCase() === "root")
+                .concat(c.taxonomy.filter(f => db.used[f.id.toUpperCase()]))
+        }))
     }
 
     // [{id, text}] for the entities used in a collection

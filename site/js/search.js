@@ -198,6 +198,19 @@ $(document).ready(function () {
         activeTaxonomy = taxonomy
         buildTaxonomyNodeCache(activeTaxonomy)
         updateViews()
+        applyRequestedFacet()
+    }
+
+    // search.html?facet=ID#collection ticks that facet's filter once, as
+    // the links from the home page's taxonomy wheel do
+    var requestedFacet = new URLSearchParams(window.location.search).get('facet')
+    function applyRequestedFacet() {
+        if (!requestedFacet || !dataset.length) return
+        var box = document.querySelector('div.filters input[name="' + CSS.escape(requestedFacet) + '"]')
+        requestedFacet = null
+        if (!box) return
+        box.checked = true
+        box.dispatchEvent(new Event('change'))
     }
     function updateViews() {
         updateTableHeader(activeTaxonomy)
