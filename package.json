@@ -1,0 +1,21 @@
+{
+  "name": "serp-connect",
+  "version": "2.0.0",
+  "private": true,
+  "description": "SERP Connect as a static site: linking practical challenges with research results in software engineering",
+  "license": "BSD-2-Clause",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "serve": "npm run build && npx --yes http-server dist -p 8181 -c-1"
+  },
+  "dependencies": {
+    "d3": "3.5.17",
+    "jquery": "^3.7.1"
+  },
+  "devDependencies": {
+    "less": "^4.2.0",
+    "pug": "^3.0.3"
+  }
+}

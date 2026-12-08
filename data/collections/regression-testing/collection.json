@@ -1,0 +1,157 @@
+{
+  "id": 1,
+  "name": "Regression testing techniques (Ali et al., EMSE 2019)",
+  "description": "26 regression testing techniques, reported in 38 industry-relevant papers, as classified in: N. b. Ali, E. Engström, M. Taromirad, M. R. Mousavi, N. M. Minhas, D. Helgesson, S. Kunze, M. Varshosaz. On the search for industry-relevant regression testing research. Empirical Software Engineering 24(4): 2020-2055, 2019. https://doi.org/10.1007/s10664-018-9670-1",
+  "entryType": "research",
+  "taxonomy": [
+    {
+      "id": "RT",
+      "name": "Regression testing",
+      "parent": "PLANNING",
+      "desc": "Regression test optimisation: deciding which tests to run, in what order, or which to keep."
+    },
+    {
+      "id": "RT_SELECTION",
+      "name": "Selection",
+      "parent": "RT",
+      "desc": "Selecting a subset of the regression test suite to run."
+    },
+    {
+      "id": "RT_PRIORITIZATION",
+      "name": "Prioritization",
+      "parent": "RT",
+      "desc": "Ordering test cases so that the most important ones run first."
+    },
+    {
+      "id": "RT_MINIMIZATION",
+      "name": "Minimization",
+      "parent": "RT",
+      "desc": "Permanently removing redundant test cases from the suite."
+    },
+    {
+      "id": "RT_COVERAGE",
+      "name": "Test coverage",
+      "parent": "IMPROVING",
+      "desc": "Improved coverage, a proxy for confidence in the testing."
+    },
+    {
+      "id": "RT_EFFICIENCY",
+      "name": "Efficiency and effectiveness",
+      "parent": "IMPROVING",
+      "desc": "Fewer tests, less time or resources, earlier or better fault detection."
+    },
+    {
+      "id": "RT_AWARENESS",
+      "name": "Awareness",
+      "parent": "IMPROVING",
+      "desc": "Increased transparency of testing decisions."
+    },
+    {
+      "id": "RT_INFO",
+      "name": "Utilised information",
+      "parent": "INTERVENTION",
+      "desc": "Information entities and attributes that the technique uses."
+    },
+    {
+      "id": "RT_INFO_REQUIREMENTS",
+      "name": "Requirements",
+      "parent": "RT_INFO"
+    },
+    {
+      "id": "RT_INFO_DESIGN",
+      "name": "Design artefacts",
+      "parent": "RT_INFO"
+    },
+    {
+      "id": "RT_INFO_SOURCE",
+      "name": "Source code",
+      "parent": "RT_INFO"
+    },
+    {
+      "id": "RT_INFO_INTERMEDIATE",
+      "name": "Intermediate code",
+      "parent": "RT_INFO"
+    },
+    {
+      "id": "RT_INFO_BINARY",
+      "name": "Binary code",
+      "parent": "RT_INFO"
+    },
+    {
+      "id": "RT_INFO_TESTCASES",
+      "name": "Test cases",
+      "parent": "RT_INFO"
+    },
+    {
+      "id": "RT_INFO_EXECUTION",
+      "name": "Test execution",
+      "parent": "RT_INFO"
+    },
+    {
+      "id": "RT_INFO_REPORTS",
+      "name": "Test reports",
+      "parent": "RT_INFO"
+    },
+    {
+      "id": "RT_INFO_ISSUES",
+      "name": "Issues",
+      "parent": "RT_INFO"
+    }
+  ],
+  "columns": {
+    "Intervention": {
+      "facet": "INTERVENTION",
+      "alsoField": "title"
+    },
+    "Description": {
+      "field": "description"
+    },
+    "Studies": {
+      "field": "studies"
+    },
+    "Reference": {
+      "field": "reference"
+    },
+    "DOI": {
+      "field": "doi"
+    },
+    "Scope (regression testing)": {
+      "route": {
+        "Selection": "RT_SELECTION",
+        "Prioritization": "RT_PRIORITIZATION",
+        "Minimization": "RT_MINIMIZATION"
+      }
+    },
+    "Context: SUT (system-related)": {
+      "facet": "SUT"
+    },
+    "Context: Other (process-related)": {
+      "facet": "OTHER"
+    },
+    "Context: People": {
+      "facet": "PEOPLE"
+    },
+    "Effect: Improving": {
+      "route": {
+        "Increased Feature Coverage": "RT_COVERAGE",
+        "Increased Code Coverage": "RT_COVERAGE",
+        "Improved Combinatorial Input coverage (Pairwise)": "RT_COVERAGE",
+        "Improved Transparency of Testing Decisions": "RT_AWARENESS",
+        "*": "RT_EFFICIENCY"
+      }
+    },
+    "Information used": {
+      "routeByPrefix": {
+        "Requirements": "RT_INFO_REQUIREMENTS",
+        "Design artefacts": "RT_INFO_DESIGN",
+        "Source code": "RT_INFO_SOURCE",
+        "Intermediate code": "RT_INFO_INTERMEDIATE",
+        "Binary code": "RT_INFO_BINARY",
+        "Test cases": "RT_INFO_TESTCASES",
+        "Test execution": "RT_INFO_EXECUTION",
+        "Test reports": "RT_INFO_REPORTS",
+        "Issues": "RT_INFO_ISSUES"
+      }
+    }
+  }
+}

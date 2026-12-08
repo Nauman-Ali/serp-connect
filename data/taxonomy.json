@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "taxonomy": [
+    {
+      "id": "EFFECT",
+      "name": "Effect",
+      "parent": "root",
+      "desc": "a short statement of what should be achieved by an intervention. An effect entity is correspondingly a statement of a measured effect"
+    },
+    {
+      "id": "ADAPTING",
+      "name": "Adapt testing",
+      "parent": "effect",
+      "desc": "Adapt testing to a new or changed testing context."
+    },
+    {
+      "id": "SOLVING",
+      "name": "Solve new problem",
+      "parent": "effect",
+      "desc": "Solve a new testing problem."
+    },
+    {
+      "id": "ASSESSING",
+      "name": "Assess new problem",
+      "parent": "effect",
+      "desc": "Assess test intervention, such as effectiveness and quality."
+    },
+    {
+      "id": "IMPROVING",
+      "name": "Improve testing",
+      "parent": "effect",
+      "desc": "Improve metrics of current testing, such as effectiveness and dependability."
+    },
+    {
+      "id": "SCOPE",
+      "name": "Scope",
+      "parent": "root",
+      "desc": "the extent of the effect, intended or measured, on the test process. Correspondingly the scope of the challenge describes which part of the testing process is primarily affected by the challenge or desired improvement"
+    },
+    {
+      "id": "PLANNING",
+      "name": "Test planning",
+      "parent": "scope",
+      "desc": "Decisions on testing and how to achieve the testing goal."
+    },
+    {
+      "id": "DESIGN",
+      "name": "Test design",
+      "parent": "scope",
+      "desc": "Activities related to deriving and creating test cases and test sets."
+    },
+    {
+      "id": "EXECUTION",
+      "name": "Test execution",
+      "parent": "scope",
+      "desc": "Test scripting, execution and verdict reporting of test case and set."
+    },
+    {
+      "id": "ANALYSIS",
+      "name": "Test analysis",
+      "parent": "scope",
+      "desc": "Evaluation and analysis of the test outcome with respect to some criteria."
+    },
+    {
+      "id": "CONTEXT",
+      "name": "Context",
+      "parent": "root",
+      "desc": "describes factors restricting the applicability of an intervention"
+    },
+    {
+      "id": "PEOPLE",
+      "name": "People related constraints",
+      "parent": "context",
+      "desc": "People-related context factors, such as knowledge and experience."
+    },
+    {
+      "id": "INFORMATION",
+      "name": "Availability of information",
+      "parent": "context",
+      "desc": "Process- and intervention-related context factors, such as available information and specifications."
+    },
+    {
+      "id": "SUT",
+      "name": "Properties of SUT",
+      "parent": "context",
+      "desc": "Properties of the System Under Test, such as system scale."
+    },
+    {
+      "id": "OTHER",
+      "name": "Other",
+      "parent": "context",
+      "desc": "Other context factors."
+    },
+    {
+      "id": "INTERVENTION",
+      "name": "Intervention",
+      "parent": "root",
+      "desc": "an act performed (e.g., use of a technique or a process change) to adapt testing to a specific context, to solve a test issue, to assess testing or to improve testing"
+    }
+  ]
+}

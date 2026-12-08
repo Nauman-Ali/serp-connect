@@ -1,0 +1,75 @@
+extends base
+block view-specific-scripts
+    // libraries - d3
+    script(src="js/vendor/d3.v3.min.js" charset="utf-8")
+
+    // app
+    script(src="js/util/color.js")
+    script(src="js/util/usage.js")
+    script(src="js/util/treeify.js")
+    script(src="js/dataset.js")
+    script(src="js/overview.js")
+    script(src="js/index.js")
+    script(src="js/info.js")
+block content
+    div.inner-content
+        h1.text-title
+            | SERP-connect: linking practical challenges with research results in software development
+
+        p
+            | SERP-connect is developed to support the use and evolution of the SERP,&#32;
+            a(href="http://link.springer.com/article/10.1007/s11219-016-9322-x").link SERP-Test
+            | &#32; and other taxonomies aiming at the interface between research and
+            | practice in software testing. Descriptions of practical challenges and
+            | research results are classified and organized according to four facets.
+
+        div.overview-container
+            div.ov-tax-container
+                span#taxonomy
+                div.center The SERP taxonomy
+            div.width-30.column-spaced
+                div.overview-explanation
+                    div.explanation-container
+                        img(src="img/mouse-over.png" alt="")#hand.square
+                        p#hover-facet-title  Hover over the table to see which facet you are currently viewing
+                    div.explanation-container
+                        a#square.square
+                        h3#facet-title Serp
+                    p#facet-explanation Click the tables on the left to get more information about the facets
+                    div.entry-count
+
+        h4.text-title.center.new-section
+            | Collections
+        div.overview-container
+            div.width-80
+                div.facet-explanation
+                    h3 Regression testing techniques
+                    p
+                        | 26 regression testing techniques from 38 industry-relevant papers, classified using
+                        | an extension of the SERP-test taxonomy in &#32;
+                        a(href="https://doi.org/10.1007/s10664-018-9670-1").link On the search for industry-relevant regression testing research
+                        | &#32; (Empirical Software Engineering, 2019). &#32;
+                        a(href="explore.html#1").link Explore
+                        | &#32; or &#32;
+                        a(href="search.html#1").link search
+                        | &#32; the collection.
+    div.inner-content.new-section
+        h4.text-title.center
+            | Get started
+        div.overview-container
+            div.width-40
+                div.facet-explanation
+                    h3 Want to know more?
+                    p
+                        | Head over to the &#32;
+                        a(href="about.html").link about
+                        |  &#32; page to learn more about this project.
+            div.width-40
+                div.facet-explanation
+                    h3 Want to contribute?
+                    p
+                        | Entries are kept as spreadsheets in the site's &#32;
+                        a(href=settings.repoUrl).link GitHub repository
+                        | . The README there explains how to add or correct entries.
+
+    div.last-section
