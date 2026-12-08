@@ -171,10 +171,10 @@
 		var colors = window.util.colorScheme(extendedTaxonomy || taxonomy)
 		var usage = window.util.computeUsage(rewrittenEdges, extendedTaxonomy || taxonomy)
 
-		var add_facet_node = function(name, id, y) {
+		var add_facet_node = function(name, id, y, x) {
 			nodes.push({
 				id: id.toUpperCase(),
-				x: 0.5,
+				x: x === undefined ? 0.5 : x,
 				y: y,
 				size: 8,
 				label: name,
@@ -213,17 +213,16 @@
 		compute_segment_size(taxonomy.root, facets, 1.3, 0)
 		compute_offset(taxonomy.root, facets, 0)
 
-		/* Facets are laid out in one cluster per top-level facet (effect,
-		 * scope, context, intervention) with a heading over each, and inside
-		 * a cluster, a smaller heading over each group of facets (such as
-		 * system-related factors). Space separates clusters and groups. */
-		var gap = conf.clusterGap || 0
-		var groupGap = gap * 0.45
-		var shift = 0
-		var addHeading = function (node, y, level) {
+		/* The taxonomy is laid out around the entries (see conf.layout):
+		 * effect as a row on top, scope and context in a column on the left,
+		 * intervention in a column on the right. Each top-level facet gets a
+		 * heading, and each group inside it (such as system-related factors)
+		 * a smaller one. */
+		var L = conf.layout
+		var addHeading = function (node, x, y, level) {
 			nodes.push({
 				id: 'HEADER-' + node.id().toUpperCase(),
-				x: 0.44,
+				x: x,
 				y: y,
 				size: 0.1,
 				color: 'rgba(0,0,0,0)',
@@ -233,31 +232,61 @@
 				category: CATEGORY_HEADER
 			})
 		}
-		taxonomy.tree().tree.forEach(function (top, ti) {
-			if (ti > 0) shift += gap
-			var first = true
-			;(function add(node, depth) {
-				if (!node.isTreeLeaf()) {
-					// a group inside the cluster gets its own heading
-					var isGroup = depth >= 2 && node.tree.some(c => facets[c.id().toLowerCase()])
-					if (isGroup) {
-						var firstLeaf = node.tree.map(c => facets[c.id().toLowerCase()]).filter(f => f)[0]
-						shift += groupGap
-						var gy = firstLeaf.offset + shift - groupGap * 0.25
-						if (first && gap) addHeading(top, gy - gap * 0.4, 1)
-						first = false
-						addHeading(node, gy, 2)
+		var used = node => !!facets[node.id().toLowerCase()]
+		var leavesOf = function (node) {
+			if (node.isTreeLeaf()) return used(node) ? [node] : []
+			return node.tree.reduce((a, c) => a.concat(leavesOf(c)), [])
+		}
+
+		/* rows of a column: headings and facets, in order */
+		var columnRows = function (tops) {
+			var rows = []
+			tops.forEach(top => {
+				if (!leavesOf(top).length) return
+				rows.push({ heading: 1, node: top })
+				;(function walk(node, depth) {
+					if (node.isTreeLeaf()) {
+						if (used(node)) rows.push({ facet: node })
+						return
 					}
-					return node.tree.forEach(c => add(c, depth + 1))
-				}
-				var facet = facets[node.id().toLowerCase()]
-				if (!facet) return
-				var y = facet.offset + facet.segmentSize * 0.5 + shift
-				if (first && gap) addHeading(top, y - gap * 0.5, 1)
-				first = false
-				add_facet_node(node.name(), node.id().toLowerCase(), y)
-			})(top, 1)
+					if (depth >= 2 && leavesOf(node).length)
+						rows.push({ heading: 2, node: node })
+					node.tree.forEach(c => walk(c, depth + 1))
+				})(top, 1)
+				rows.push({ space: true })
+			})
+			return rows
+		}
+		var placeColumn = function (rows, x, y0, y1) {
+			// headings and gaps take a little less room than facets
+			var weight = r => r.space ? 0.8 : r.heading ? 0.9 : 1
+			var total = rows.reduce((a, r) => a + weight(r), 0)
+			var step = (y1 - y0) / Math.max(total, 1)
+			var y = y0
+			rows.forEach(r => {
+				if (r.heading) addHeading(r.node, x - 0.015, y, r.heading)
+				else if (r.facet) add_facet_node(r.facet.name(), r.facet.id().toLowerCase(), y, x)
+				y += weight(r) * step
+			})
+		}
+
+		var tops = taxonomy.tree().tree
+		var byId = id => tops.filter(t => t.id().toUpperCase() === id)
+		var topRow = byId('EFFECT')
+		var right = byId('INTERVENTION')
+		var left = tops.filter(t => topRow.indexOf(t) < 0 && right.indexOf(t) < 0)
+
+		topRow.forEach(top => {
+			var leaves = leavesOf(top)
+			if (!leaves.length) return
+			addHeading(top, L.top.x0 - 0.015, L.top.y - 0.06, 1)
+			leaves.forEach((leaf, i) => {
+				var x = L.top.x0 + (L.top.x1 - L.top.x0) * (leaves.length > 1 ? i / (leaves.length - 1) : 0.5)
+				add_facet_node(leaf.name(), leaf.id().toLowerCase(), L.top.y, x)
+			})
 		})
+		placeColumn(columnRows(left), L.left.x, L.left.y0, L.left.y1)
+		placeColumn(columnRows(right), L.right.x, L.right.y0, L.right.y1)
 
 		return {
 			nodes: nodes,

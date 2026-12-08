@@ -8,8 +8,9 @@ $(function() {
 		var modal = el('div#modal.modal.appear', [
 			el('div.helpbox', [
 				el('p', [
-					'The taxonomy (centre) is grouped by dimension: effect, scope, ',
-					'context and intervention. To find relevant research, click the ',
+					'The entries run down the middle, with the taxonomy around them: ',
+					'effect on top, scope and context on the left and intervention ',
+					'on the right. To find relevant research, click the ',
 					'facets that describe your situation, in as many groups as you ',
 					'like: only entries classified under all of them stay. Click a ',
 					'facet again to remove it, or Reset to start over.'
